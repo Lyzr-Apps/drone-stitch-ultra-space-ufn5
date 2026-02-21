@@ -718,7 +718,7 @@ Please provide a comprehensive quality assessment including scores for each qual
               <RiFlightTakeoffLine className="w-5 h-5 text-primary-foreground" />
             </div>
             <div>
-              <h1 className="text-sm font-bold leading-tight">DroneStitch Pro</h1>
+              <h1 className="text-sm font-bold leading-tight">AereoHelios</h1>
               <p className="text-[10px] text-muted-foreground leading-tight">Aerial Image Stitching</p>
             </div>
           </div>
