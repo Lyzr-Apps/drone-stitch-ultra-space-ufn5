@@ -1,0 +1,39 @@
+{
+  "app_name": "DroneStitch Pro",
+  "agents": [
+    {
+      "agent_id": "69994d30989b4f2ac3c26c65",
+      "agent_name": "Photo Analysis Agent",
+      "agent_type": "json",
+      "provider": "Google",
+      "model": "gemini-2.5-pro",
+      "temperature": 0.2,
+      "top_p": 1,
+      "has_knowledge_base": false,
+      "has_tools": false,
+      "has_image_output": false,
+      "has_voice": false,
+      "has_file_output": false,
+      "trigger": "Analyze & Align on Upload Screen"
+    },
+    {
+      "agent_id": "69994d30fc4ac560ff186394",
+      "agent_name": "Stitch Quality Agent",
+      "agent_type": "json",
+      "provider": "Google",
+      "model": "gemini-2.5-pro",
+      "temperature": 0.3,
+      "top_p": 1,
+      "has_knowledge_base": false,
+      "has_tools": false,
+      "has_image_output": false,
+      "has_voice": false,
+      "has_file_output": false,
+      "trigger": "Evaluate Quality (auto-triggered after stitch completes) on Stitch Results Screen"
+    }
+  ],
+  "agent_ids": [
+    "69994d30989b4f2ac3c26c65",
+    "69994d30fc4ac560ff186394"
+  ]
+}

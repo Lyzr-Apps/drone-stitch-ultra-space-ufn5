@@ -1,0 +1,66 @@
+{
+  "agent_name": "Stitch Quality Agent",
+  "agent_id": "69994d30fc4ac560ff186394",
+  "description": "Evaluates the programmatically stitched output image for quality -- identifies seam artifacts, misalignment areas, color inconsistencies, and resolution degradation zones. Provides a quality score and actionable recommendations for improvement.",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "quality_score": "number",
+    "grade": "string",
+    "category_scores": {
+      "seam_quality": "number",
+      "color_consistency": "number",
+      "resolution_preservation": "number",
+      "alignment_accuracy": "number",
+      "overall_blending": "number"
+    },
+    "artifacts": [
+      {
+        "type": "string",
+        "location": "string",
+        "severity": "string",
+        "description": "string",
+        "fix_suggestion": "string"
+      }
+    ],
+    "recommendations": [
+      {
+        "priority": "string",
+        "category": "string",
+        "action": "string",
+        "expected_improvement": "string"
+      }
+    ],
+    "summary": "string"
+  },
+  "example_response": {
+    "quality_score": 78,
+    "grade": "Good",
+    "category_scores": {
+      "seam_quality": 72,
+      "color_consistency": 85,
+      "resolution_preservation": 80,
+      "alignment_accuracy": 76,
+      "overall_blending": 82
+    },
+    "artifacts": [
+      {
+        "type": "seam_line",
+        "location": "upper-right quadrant, between photos 3 and 4",
+        "severity": "medium",
+        "description": "Visible seam line where exposure differs between adjacent source photos.",
+        "fix_suggestion": "Apply gradient feathering with a wider blend zone or use exposure compensation before stitching."
+      }
+    ],
+    "recommendations": [
+      {
+        "priority": "high",
+        "category": "seam_quality",
+        "action": "Increase blend zone width from 50px to 120px in overlap regions.",
+        "expected_improvement": "Seam visibility reduction by approximately 40%."
+      }
+    ],
+    "summary": "The stitched output scores 78/100 (Good). Color consistency is strong at 85/100. Primary areas for improvement are seam quality (72/100) and alignment accuracy (76/100). 3 artifacts identified, with 2 medium-severity seam issues. Recommended actions focus on widening blend zones and applying exposure normalization."
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "agent_name": "Stitch Quality Agent",
+  "agent_id": "69994d30fc4ac560ff186394",
+  "description": "Evaluates the programmatically stitched output image for quality \u2014 identifies seam artifacts, misalignment areas, color inconsistencies, and resolution degradation zones. Provides a quality score and actionable recommendations for improvement.",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "quality_score": "number",
+    "grade": "string",
+    "category_scores": {
+      "seam_quality": "number",
+      "color_consistency": "number",
+      "resolution_preservation": "number",
+      "alignment_accuracy": "number",
+      "overall_blending": "number"
+    },
+    "artifacts": [
+      {
+        "type": "string",
+        "location": "string",
+        "severity": "string",
+        "description": "string",
+        "fix_suggestion": "string"
+      }
+    ],
+    "recommendations": [
+      {
+        "priority": "string",
+        "category": "string",
+        "action": "string",
+        "expected_improvement": "string"
+      }
+    ],
+    "summary": "string"
+  },
+  "example_response": {
+    "quality_score": 0,
+    "grade": "sample string",
+    "category_scores": {
+      "seam_quality": 0,
+      "color_consistency": 0,
+      "resolution_preservation": 0,
+      "alignment_accuracy": 0,
+      "overall_blending": 0
+    },
+    "artifacts": [
+      {
+        "type": "sample string",
+        "location": "sample string",
+        "severity": "sample string",
+        "description": "sample string",
+        "fix_suggestion": "sample string"
+      }
+    ],
+    "recommendations": [
+      {
+        "priority": "sample string",
+        "category": "sample string",
+        "action": "sample string",
+        "expected_improvement": "sample string"
+      }
+    ],
+    "summary": "sample string"
+  }
+}

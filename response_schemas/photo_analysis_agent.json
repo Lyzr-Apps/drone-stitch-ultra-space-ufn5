@@ -1,0 +1,74 @@
+{
+  "agent_name": "Photo Analysis Agent",
+  "agent_id": "69994d30989b4f2ac3c26c65",
+  "description": "Analyzes uploaded drone photos -- extracts GPS coordinates, altitude, camera angles, and overlap percentages. Detects image quality issues (blur, exposure). Recommends optimal alignment sequence and flags photos that may cause stitching problems.",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "alignment_sequence": [
+      {
+        "order": "number",
+        "filename": "string",
+        "gps_lat": "number",
+        "gps_lng": "number",
+        "altitude_m": "number",
+        "camera_angle": "string",
+        "overlap_percent": "number",
+        "quality_score": "number",
+        "quality_status": "string"
+      }
+    ],
+    "flagged_issues": [
+      {
+        "filename": "string",
+        "issue_type": "string",
+        "severity": "string",
+        "description": "string",
+        "recommendation": "string"
+      }
+    ],
+    "overall_analysis": {
+      "total_photos": "number",
+      "avg_overlap": "number",
+      "coverage_quality": "string",
+      "recommended_blend_mode": "string",
+      "estimated_output_resolution": "string",
+      "alignment_confidence": "number",
+      "summary": "string"
+    }
+  },
+  "example_response": {
+    "alignment_sequence": [
+      {
+        "order": 1,
+        "filename": "DJI_0001.jpg",
+        "gps_lat": 37.7749,
+        "gps_lng": -122.4194,
+        "altitude_m": 120,
+        "camera_angle": "nadir",
+        "overlap_percent": 75,
+        "quality_score": 92,
+        "quality_status": "good"
+      }
+    ],
+    "flagged_issues": [
+      {
+        "filename": "DJI_0005.jpg",
+        "issue_type": "motion_blur",
+        "severity": "high",
+        "description": "Significant motion blur detected, likely due to wind gusts during capture.",
+        "recommendation": "Recapture this section or use adjacent frames for interpolation."
+      }
+    ],
+    "overall_analysis": {
+      "total_photos": 24,
+      "avg_overlap": 72.5,
+      "coverage_quality": "good",
+      "recommended_blend_mode": "multiband",
+      "estimated_output_resolution": "8192x6144",
+      "alignment_confidence": 0.89,
+      "summary": "24 drone photos analyzed with 72.5% average overlap. Coverage quality is good. 2 photos flagged for quality issues. Recommended alignment sequence optimized for geographic continuity."
+    }
+  }
+}

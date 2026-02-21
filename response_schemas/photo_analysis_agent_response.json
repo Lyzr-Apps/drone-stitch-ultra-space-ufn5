@@ -1,0 +1,74 @@
+{
+  "agent_name": "Photo Analysis Agent",
+  "agent_id": "69994d30989b4f2ac3c26c65",
+  "description": "Analyzes uploaded drone photos \u2014 extracts GPS coordinates, altitude, camera angles, and overlap percentages. Detects image quality issues (blur, exposure). Recommends optimal alignment sequence and flags photos that may cause stitching problems.",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "alignment_sequence": [
+      {
+        "order": "number",
+        "filename": "string",
+        "gps_lat": "number",
+        "gps_lng": "number",
+        "altitude_m": "number",
+        "camera_angle": "string",
+        "overlap_percent": "number",
+        "quality_score": "number",
+        "quality_status": "string"
+      }
+    ],
+    "flagged_issues": [
+      {
+        "filename": "string",
+        "issue_type": "string",
+        "severity": "string",
+        "description": "string",
+        "recommendation": "string"
+      }
+    ],
+    "overall_analysis": {
+      "total_photos": "number",
+      "avg_overlap": "number",
+      "coverage_quality": "string",
+      "recommended_blend_mode": "string",
+      "estimated_output_resolution": "string",
+      "alignment_confidence": "number",
+      "summary": "string"
+    }
+  },
+  "example_response": {
+    "alignment_sequence": [
+      {
+        "order": 0,
+        "filename": "sample string",
+        "gps_lat": 0,
+        "gps_lng": 0,
+        "altitude_m": 0,
+        "camera_angle": "sample string",
+        "overlap_percent": 0,
+        "quality_score": 0,
+        "quality_status": "sample string"
+      }
+    ],
+    "flagged_issues": [
+      {
+        "filename": "sample string",
+        "issue_type": "sample string",
+        "severity": "sample string",
+        "description": "sample string",
+        "recommendation": "sample string"
+      }
+    ],
+    "overall_analysis": {
+      "total_photos": 0,
+      "avg_overlap": 0,
+      "coverage_quality": "sample string",
+      "recommended_blend_mode": "sample string",
+      "estimated_output_resolution": "sample string",
+      "alignment_confidence": 0,
+      "summary": "sample string"
+    }
+  }
+}

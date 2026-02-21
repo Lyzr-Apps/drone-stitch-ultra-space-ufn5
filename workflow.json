@@ -1,0 +1,58 @@
+{
+  "app_name": "DroneStitch Pro",
+  "pattern": "multiple_independent_agents",
+  "nodes": [
+    {
+      "id": "input_node",
+      "type": "Input",
+      "label": "Drone Photos Input",
+      "nodeCategory": "input"
+    },
+    {
+      "id": "photo_analysis_agent",
+      "type": "Agent",
+      "label": "Photo Analysis Agent",
+      "nodeCategory": "agent",
+      "agent_id": "69994d30989b4f2ac3c26c65",
+      "agent_name": "Photo Analysis Agent",
+      "provider": "Google",
+      "model": "gemini-2.5-pro",
+      "temperature": 0.2,
+      "top_p": 1,
+      "trigger": "Analyze & Align on Upload Screen"
+    },
+    {
+      "id": "stitch_quality_agent",
+      "type": "Agent",
+      "label": "Stitch Quality Agent",
+      "nodeCategory": "agent",
+      "agent_id": "69994d30fc4ac560ff186394",
+      "agent_name": "Stitch Quality Agent",
+      "provider": "Google",
+      "model": "gemini-2.5-pro",
+      "temperature": 0.3,
+      "top_p": 1,
+      "trigger": "Evaluate Quality (auto-triggered after stitch completes) on Stitch Results Screen"
+    },
+    {
+      "id": "output_node",
+      "type": "Output",
+      "label": "Quality Report Output",
+      "nodeCategory": "end"
+    }
+  ],
+  "edges": [
+    {
+      "source": "input_node",
+      "target": "photo_analysis_agent"
+    },
+    {
+      "source": "photo_analysis_agent",
+      "target": "stitch_quality_agent"
+    },
+    {
+      "source": "stitch_quality_agent",
+      "target": "output_node"
+    }
+  ]
+}
